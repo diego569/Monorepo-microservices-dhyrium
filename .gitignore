@@ -1,0 +1,42 @@
+# --- Dependencies ---
+**/node_modules/
+
+# --- Build artifacts ---
+**/dist/
+**/build/
+**/.next/
+**/out/
+**/coverage/
+**/.turbo/
+**/.cache/
+**/.eslintcache
+**/*.tsbuildinfo
+
+# --- Runtime files ---
+**/tmp/
+**/temp/
+**/*.pid
+**/*.seed
+**/*.pid.lock
+
+# --- Logs ---
+**/logs/
+**/*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# --- Environment files (keep templates) ---
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.*.example
+!**/.env copy.example
+
+# --- OS / Editor ---
+**/.DS_Store
+**/Thumbs.db
+**/.idea/
+**/.vscode/

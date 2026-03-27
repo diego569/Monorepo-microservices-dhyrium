@@ -1,0 +1,1 @@
+export const ORG_MUTATION_MIN_HIERARCHY = 1;

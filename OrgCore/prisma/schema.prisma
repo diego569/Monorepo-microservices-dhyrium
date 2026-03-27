@@ -1,0 +1,61 @@
+// Prisma schema for OrgCore
+
+generator client {
+  provider = "prisma-client-js"
+  binaryTargets = ["debian-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UnitType {
+  GERENCIA
+  OFICINA
+  GRUPO
+  ESPECIALIDAD
+  COMITE_TEMPORAL
+}
+
+enum MemberRole {
+  GERENTE
+  JEFE
+  COORDINADOR
+  ESPECIALISTA
+  ASISTENTE
+  APOYO
+}
+
+model OrganizationalUnit {
+  id         String   @id @default(uuid())
+  name       String
+  codemap    String?
+  type       UnitType
+  parentId   String?
+  parent     OrganizationalUnit? @relation("OrgUnitParent", fields: [parentId], references: [id])
+  children   OrganizationalUnit[] @relation("OrgUnitParent")
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  memberships Membership[]
+}
+
+model Membership {
+  id         String     @id @default(uuid())
+  userId     Int
+  unitId     String
+  role       MemberRole
+  isPrimary  Boolean    @default(false)
+  startDate  DateTime
+  endDate    DateTime?
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+
+  unit       OrganizationalUnit @relation(fields: [unitId], references: [id])
+
+  @@index([userId])
+  @@index([unitId])
+  @@index([userId, unitId, role])
+}
