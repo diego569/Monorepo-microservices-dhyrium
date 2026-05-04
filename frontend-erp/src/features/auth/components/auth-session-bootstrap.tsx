@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation"
 import { useMeQuery } from "@/features/auth/api/use-me-query"
 import { useAuthStore } from "@/features/auth/store/use-auth-store"
 import type { GatewayApiError } from "@/features/auth/types/auth-session.types"
-import { redirectToLegacyLogin } from "@/features/auth/utils/redirect.utils"
 
 const PUBLIC_PATHS = ["/auth-receiver"]
 
@@ -30,7 +29,6 @@ export function AuthSessionBootstrap() {
     }
     if (!token && !isPublic) {
       clearSession()
-      redirectToLegacyLogin()
     }
   }, [clearSession, isHydrated, isPublic, token])
 
@@ -48,7 +46,6 @@ export function AuthSessionBootstrap() {
     const status = (meQuery.error as GatewayApiError | null)?.status
     if (status === 401 || status === 403) {
       clearSession()
-      redirectToLegacyLogin()
     }
   }, [clearSession, meQuery.error, meQuery.isError])
 

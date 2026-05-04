@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 import { useAuthStore } from "@/features/auth/store/use-auth-store"
-import { redirectToLegacyLogin } from "@/features/auth/utils/redirect.utils"
 import { extractLegacyJwtToken } from "@/features/auth/utils/token.utils"
 
 export function AuthReceiverHandler() {
@@ -23,7 +22,7 @@ export function AuthReceiverHandler() {
     const token = extractLegacyJwtToken(searchParams)
     if (!token) {
       clearSession()
-      redirectToLegacyLogin()
+      router.replace("/")
       return
     }
 
