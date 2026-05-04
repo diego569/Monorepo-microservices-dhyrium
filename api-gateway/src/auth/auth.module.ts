@@ -8,7 +8,7 @@ import { AuthMiddleware } from "./middleware/auth.middleware";
 @Module({
   imports: [HttpModule],
   controllers: [AuthController],
-  providers: [LegacyErpService, SessionSanitizerService, AuthMiddleware],
-  exports: [AuthMiddleware],
+  providers: [LegacyErpService, SessionSanitizerService],
+  exports: [HttpModule, LegacyErpService, SessionSanitizerService],
 })
 export class AuthModule {}

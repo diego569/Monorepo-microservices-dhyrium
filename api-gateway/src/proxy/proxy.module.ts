@@ -3,7 +3,7 @@ import { ProxyMiddleware } from "./proxy.middleware";
 import { ProxyService } from "./proxy.service";
 
 @Module({
-  providers: [ProxyService, ProxyMiddleware],
-  exports: [ProxyMiddleware],
+  providers: [ProxyService],
+  exports: [ProxyService],
 })
 export class ProxyModule {}

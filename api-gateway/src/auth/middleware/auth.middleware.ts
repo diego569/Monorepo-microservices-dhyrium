@@ -5,7 +5,7 @@ import {
 } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { NextFunction, Request, Response } from "express";
-import { JwtPayload, verify } from "jsonwebtoken";
+import { JsonWebTokenError, JwtPayload, TokenExpiredError, verify } from "jsonwebtoken";
 import { LegacyErpService } from "../services/legacy-erp.service";
 import { setGatewayToken, setGatewayUserContext } from "../../common/types/gateway-request";
 
@@ -47,6 +47,11 @@ export class AuthMiddleware implements NestMiddleware {
       setGatewayToken(req, token);
       next();
     } catch (error) {
+      if (error instanceof JsonWebTokenError || error instanceof TokenExpiredError) {
+        next(new UnauthorizedException("Legacy JWT is invalid or expired."));
+        return;
+      }
+
       next(error);
     }
   }

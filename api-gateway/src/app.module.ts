@@ -16,6 +16,7 @@ import { ProxyMiddleware } from "./proxy/proxy.middleware";
     AuthModule,
     ProxyModule,
   ],
+  providers: [AuthMiddleware, ProxyMiddleware],
   controllers: [HealthController],
 })
 export class AppModule implements NestModule {
